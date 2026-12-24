@@ -191,6 +191,13 @@ baig <- function() {
   for (i in c(2, 15))
     add(s, "CA_351_4_29_3", paste0("starter row (file row ", i, ")"), row("CA_351_4_29_3.txt", i),
         "C29 x AGL(1,3); two orbits of 174 rows + 3 constant rows")
+  # one generator word; the first array row is in its orbit
+  add("smolen-2026-11-debate12", "CA_30_3_58_2", "generator word (file row 0)",
+      readLines(file.path(SUB, "smolen-2026-11-debate12", "CA_30_3_58_2.txt"), warn = FALSE)[1],
+      "two blocks of 29 shifted together by Z_29 (29 rows) + block-constant row 0^29 1^29; any row of the orbit works")
+  add("smolen-2026-11-debate13", "CA_29_3_56_2", "generator word (file row 0)",
+      readLines(file.path(SUB, "smolen-2026-11-debate13", "CA_29_3_56_2.txt"), warn = FALSE)[1],
+      "two blocks of 28, Z_28 shifts block 1 by 1 and block 2 by 5 per step (28 rows) + all-1 row; any row of the orbit works")
 }
 
 for (f in list(baig, nelson_lists, x_starters, raso_arangio, grey, vdg_orbit, vdg_t4, json_recipes, nilsson, yuan)) f()
