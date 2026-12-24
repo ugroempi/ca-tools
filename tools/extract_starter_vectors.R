@@ -197,4 +197,6 @@ for (f in list(baig, nelson_lists, x_starters, raso_arangio, grey, vdg_orbit, vd
 
 res <- do.call(rbind, rows)
 write.csv(res, OUT, row.names = FALSE)
+key <- paste(res$submission, res$array)
+write.csv(res[key %in% names(which(table(key) == 1L)), ], "single_starter_vectors.csv", row.names = FALSE)
 cat(nrow(res), "vectors,", length(unique(res$submission)), "submissions\n")
