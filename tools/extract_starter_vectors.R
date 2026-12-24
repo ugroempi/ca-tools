@@ -182,7 +182,18 @@ yuan <- function() {
   }
 }
 
-for (f in list(nelson_lists, x_starters, raso_arangio, grey, vdg_orbit, vdg_t4, json_recipes, nilsson, yuan)) f()
+# Baig: the starting rows are rows of the array files (see HOW.md)
+baig <- function() {
+  s <- "baig-ai-2026-11"
+  row <- function(file, i) readLines(file.path(SUB, s, file), warn = FALSE)[i]
+  add(s, "CA_848_3_16_8", "starter row (file row 1)", row("CA_848_3_16_8.txt", 1),
+      "C15 x AGL(1,8) on columns/symbols; one orbit of 840 rows + 8 constant rows")
+  for (i in c(2, 15))
+    add(s, "CA_351_4_29_3", paste0("starter row (file row ", i, ")"), row("CA_351_4_29_3.txt", i),
+        "C29 x AGL(1,3); two orbits of 174 rows + 3 constant rows")
+}
+
+for (f in list(baig, nelson_lists, x_starters, raso_arangio, grey, vdg_orbit, vdg_t4, json_recipes, nilsson, yuan)) f()
 
 res <- do.call(rbind, rows)
 write.csv(res, OUT, row.names = FALSE)
